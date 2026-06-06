@@ -1,0 +1,161 @@
+/* Variabile CSS pentru tematica premium */
+:root {
+    --primary-color: #D4AF37; /* Auriu accent */
+    --primary-dark: #B5952F;
+    --dark-bg: #121212;
+    --darker-bg: #0A0A0A;
+    --text-light: #E0E0E0;
+    --white: #FFFFFF;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Resetari si stiluri de baza */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container { width: 90%; max-width: 1200px; margin: 0 auto; }
+.section-padding { padding: 100px 0; }
+.text-center { text-align: center; }
+h1, h2, h3, h4 { font-weight: 800; line-height: 1.2; }
+
+.divider {
+    width: 60px; height: 4px;
+    background-color: var(--primary-color);
+    margin: 20px auto;
+}
+.divider.align-left { margin-left: 0; }
+
+/* Butoane */
+.btn {
+    display: inline-block; padding: 15px 30px;
+    font-weight: 600; text-transform: uppercase;
+    letter-spacing: 1px; border-radius: 4px;
+    text-decoration: none; transition: var(--transition); cursor: pointer;
+}
+.btn-primary {
+    background-color: var(--primary-color); color: var(--dark-bg);
+    border: 2px solid var(--primary-color);
+}
+.btn-primary:hover { background-color: transparent; color: var(--primary-color); }
+.btn-secondary {
+    background-color: transparent; color: var(--white);
+    border: 2px solid var(--white);
+}
+.btn-secondary:hover { background-color: var(--white); color: var(--dark-bg); }
+
+/* Antet si Navigatie */
+.header {
+    position: fixed; top: 0; width: 100%;
+    background-color: rgba(10, 10, 10, 0.95); backdrop-filter: blur(10px);
+    z-index: 1000; padding: 20px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05); transition: var(--transition);
+}
+.header.scrolled { padding: 15px 0; box-shadow: 0 5px 20px rgba(0,0,0,0.5); }
+.nav-container { display: flex; justify-content: space-between; align-items: center; }
+.logo { color: var(--white); font-size: 24px; font-weight: 800; text-decoration: none; letter-spacing: 2px; }
+.logo span { color: var(--primary-color); }
+.nav-list { display: flex; list-style: none; gap: 30px; align-items: center; }
+.nav-link { color: var(--text-light); text-decoration: none; font-weight: 600; font-size: 14px; text-transform: uppercase; transition: var(--transition); }
+.nav-link:hover { color: var(--primary-color); }
+.btn-contact { border: 1px solid var(--primary-color); padding: 10px 20px; border-radius: 4px; color: var(--primary-color); }
+.btn-contact:hover { background-color: var(--primary-color); color: var(--dark-bg); }
+
+/* Meniu Mobile Toggle */
+.menu-toggle { display: none; flex-direction: column; gap: 5px; background: transparent; border: none; cursor: pointer; }
+.menu-toggle span { width: 25px; height: 3px; background-color: var(--white); transition: var(--transition); }
+
+/* Sectiunea Hero */
+.hero {
+    height: 100vh; min-height: 600px; display: flex; align-items: center;
+    position: relative; background-color: var(--darker-bg);
+    background-image: linear-gradient(rgba(10, 10, 10, 0.8), rgba(10, 10, 10, 0.8)), url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover; background-position: center;
+}
+.hero-content { position: relative; z-index: 2; }
+.hero-text { max-width: 800px; }
+.hero h1 { font-size: 3.5rem; color: var(--white); margin-bottom: 20px; }
+.subtitle { font-size: 1.2rem; color: #CCCCCC; margin-bottom: 40px; max-width: 600px; }
+.hero-buttons { display: flex; gap: 20px; }
+
+/* Sectiunea Servicii */
+.services { background-color: var(--dark-bg); }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 60px; }
+.service-card {
+    background-color: var(--darker-bg); padding: 40px 30px; border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.05); transition: var(--transition);
+}
+.service-card:hover { transform: translateY(-10px); border-color: var(--primary-color); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+.card-icon { font-size: 40px; margin-bottom: 20px; }
+.service-card h3 { font-size: 1.5rem; color: var(--white); margin-bottom: 15px; }
+.service-card p { color: #999; font-size: 0.95rem; }
+
+/* Sectiunea Beneficii */
+.benefits { background-color: var(--darker-bg); }
+.benefits-wrapper { display: flex; align-items: center; gap: 60px; }
+.benefits-image { flex: 1; }
+.img-placeholder {
+    width: 100%; height: 500px; border-radius: 8px;
+    background-image: url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=800&q=80');
+    background-size: cover; background-position: center;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+}
+.benefits-content { flex: 1; }
+.benefits-content h2 { font-size: 2.5rem; color: var(--white); }
+.benefits-list { list-style: none; margin-top: 40px; display: flex; flex-direction: column; gap: 30px; }
+.benefits-list li { display: flex; gap: 20px; }
+.b-icon {
+    font-size: 30px; background-color: rgba(212, 175, 55, 0.1);
+    width: 60px; height: 60px; display: flex; align-items: center;
+    justify-content: center; border-radius: 50%; color: var(--primary-color); flex-shrink: 0;
+}
+.b-text h4 { color: var(--white); font-size: 1.2rem; margin-bottom: 5px; }
+.b-text p { color: #999; font-size: 0.95rem; }
+
+/* Sectiunea Contact CTA */
+.cta { background-color: var(--primary-color); color: var(--dark-bg); }
+.cta h2 { font-size: 2.5rem; color: var(--dark-bg); }
+.cta > p { font-size: 1.2rem; margin-bottom: 40px; color: rgba(0,0,0,0.7); }
+.cta-card { background-color: var(--white); padding: 40px; border-radius: 8px; display: inline-block; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+.contact-name { font-size: 1.5rem; font-weight: 800; color: var(--dark-bg); }
+.contact-company { color: #666; margin-bottom: 20px; font-weight: 600; }
+.phone-number {
+    display: inline-block; font-size: 2rem; font-weight: 800; color: var(--primary-color);
+    text-decoration: none; padding: 10px 20px; border: 2px solid var(--primary-color);
+    border-radius: 4px; transition: var(--transition);
+}
+.phone-number:hover { background-color: var(--primary-color); color: var(--white); }
+
+/* Footer */
+.footer { background-color: #050505; padding: 30px 0; color: #666; font-size: 0.9rem; }
+
+/* Animatii la scroll */
+.fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+/* Design Responsiv */
+@media (max-width: 992px) {
+    .hero h1 { font-size: 2.8rem; }
+    .benefits-wrapper { flex-direction: column; }
+    .img-placeholder { height: 350px; }
+}
+@media (max-width: 768px) {
+    .menu-toggle { display: flex; z-index: 1001; }
+    .nav-menu {
+        position: fixed; top: 0; right: -100%; width: 100%; height: 100vh;
+        background-color: var(--darker-bg); display: flex; align-items: center;
+        justify-content: center; transition: var(--transition);
+    }
+    .nav-menu.active { right: 0; }
+    .nav-list { flex-direction: column; gap: 40px; }
+    .nav-link { font-size: 1.2rem; }
+    .hero-buttons { flex-direction: column; }
+    .hero h1 { font-size: 2.2rem; }
+}
